@@ -32,7 +32,7 @@ def health():
 def modules():
     return [
         {"id": "projects", "name": "Proyectos", "status": "prototype"},
-        {"id": "people", "name": "Personas y equipos", "status": "planned"},
+        {"id": "people", "name": "Personas y equipos", "status": "prototype"},
         {"id": "clients", "name": "Clientes", "status": "planned"},
         {"id": "suppliers", "name": "Proveedores", "status": "planned"},
         {"id": "finance", "name": "Administración y finanzas", "status": "planned"},
