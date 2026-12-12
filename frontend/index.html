@@ -62,8 +62,12 @@
     </section>
 
     <section id="companies-view" class="view hidden">
-      <div class="section-heading"><div><h3>Empresas y unidades de negocio</h3><p>Estructura organizativa centralizada.</p></div><button id="add-company" class="primary-button">＋ Nueva unidad</button></div>
-      <div id="companies-grid" class="unit-grid expanded"></div>
+      <div class="section-heading"><div><h3>Empresas y unidades de negocio</h3><p>Administrá la identidad, estructura y actividad de cada unidad.</p></div><button id="add-company" class="primary-button">＋ Nueva unidad</button></div>
+      <div class="company-layout">
+        <div class="company-list-panel"><div class="panel-head"><div><h3>Unidades registradas</h3><p>Seleccioná una ficha para ver su detalle.</p></div></div><div id="companies-grid" class="company-list"></div></div>
+        <div id="company-detail" class="panel company-detail"><div class="empty-company"><span>▥</span><h3>Seleccioná una unidad</h3><p>La ficha institucional y operativa aparecerá en este espacio.</p></div></div>
+      </div>
+      <div class="prototype-note">Los datos institucionales que todavía no fueron definidos aparecen como “Pendiente de completar”. Esta versión es una demostración: los cambios se conservan solo mientras la página permanezca abierta.</div>
     </section>
     <section id="projects-view" class="view hidden">
       <div class="section-heading"><div><h3>Proyectos</h3><p>Producciones, eventos, cursos y trabajos.</p></div><button id="add-project" class="primary-button">＋ Nuevo proyecto</button></div>
