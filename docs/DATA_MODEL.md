@@ -28,3 +28,20 @@ Este documento define entidades conceptuales. No representa todavía una base de
 
 ## Primer alcance de base de datos
 Se recomienda empezar por `empresas`, `usuarios`, `roles`, `proyectos`, `personas` y `clientes`. Luego sumar presupuestos, proveedores, documentos y finanzas.
+
+ 
+## Estructura de empresas y unidades (prototipo)
+La ficha de cada unidad contempla:
+- Identidad: nombre, tipo y estado operativo.
+- Descripción institucional.
+- Responsable principal, contacto y sede.
+- Áreas o departamentos.
+- Proyectos asociados por unidad.
+- Identificador interno único.
+
+En el prototipo inicial, Cicloramas Producciones e iARTE son registros de demostración. Los responsables, contactos y domicilios se muestran como pendientes de completar para evitar inventar información. La interfaz permite editar la ficha, agregar áreas y crear unidades de prueba. Todavía no existe persistencia: los cambios se pierden al cerrar o recargar la página.
+
+### Próximas entidades para implementar en PostgreSQL
+- `empresas`: id, nombre, tipo, estado, descripción, responsable_id, contacto, domicilio, created_at, updated_at.
+- `areas`: id, empresa_id, nombre, responsable_id, estado.
+- Relación `proyectos.empresa_id` para asociar cada proyecto con su unidad.
