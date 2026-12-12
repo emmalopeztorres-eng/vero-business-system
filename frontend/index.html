@@ -3,43 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Panel de dirección general de VERO Business System">
   <title>VERO Business System</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <aside class="sidebar">
     <div class="brand"><span class="brand-mark">V</span><div><strong>VERO</strong><small>BUSINESS SYSTEM</small></div></div>
-    <p class="nav-label">GESTIÓN</p>
+    <p class="nav-label">DIRECCIÓN</p>
     <nav>
       <button class="nav-item active" data-view="dashboard">▦ <span>Panel principal</span></button>
+      <button class="nav-item" data-view="companies">▥ <span>Empresas y unidades</span></button>
+    </nav>
+    <p class="nav-label nav-spaced">OPERACIONES</p>
+    <nav>
       <button class="nav-item" data-view="projects">▤ <span>Proyectos</span></button>
+      <button class="nav-item" data-view="agenda">▦ <span>Agenda y tareas</span></button>
       <button class="nav-item" data-view="people">♙ <span>Personas y equipos</span></button>
       <button class="nav-item" data-view="clients">◇ <span>Clientes</span></button>
       <button class="nav-item" data-view="suppliers">▧ <span>Proveedores</span></button>
-      <button class="nav-item" data-view="finance">＄ <span>Administración</span></button>
-      <button class="nav-item" data-view="documents">▣ <span>Documentos</span></button>
     </nav>
-    <div class="sidebar-foot">VERSIÓN 0.1 · PROTOTIPO</div>
+    <p class="nav-label nav-spaced">ADMINISTRACIÓN</p>
+    <nav>
+      <button class="nav-item" data-view="finance">＄ <span>Finanzas</span></button>
+      <button class="nav-item" data-view="documents">▣ <span>Documentos</span></button>
+      <button class="nav-item" data-view="reports">▥ <span>Informes</span></button>
+    </nav>
+    <div class="sidebar-foot">VERSIÓN 0.2 · PROTOTIPO</div>
   </aside>
-
   <main class="main">
-    <header class="topbar"><div><span class="eyebrow">PLATAFORMA DE GESTIÓN</span><h1 id="page-title">Panel principal</h1></div><div class="profile"><span class="avatar">VG</span><span>Dirección general</span></div></header>
+    <header class="topbar">
+      <div><span class="eyebrow">PLATAFORMA DE GESTIÓN</span><h1 id="page-title">Panel de dirección</h1></div>
+      <div class="profile"><span class="avatar">VG</span><span>Dirección general</span></div>
+    </header>
+
     <section id="dashboard-view" class="view">
-      <div class="welcome"><div><span class="eyebrow light">CENTRO DE OPERACIONES</span><h2>Todo tu trabajo, en un solo lugar.</h2><p>Una primera vista de la plataforma de gestión.</p></div><span class="welcome-symbol">V.</span></div>
-      <div class="section-heading"><div><h3>Resumen general</h3><p>Indicadores de ejemplo para el prototipo.</p></div></div>
-      <div class="stats">
-        <article class="stat-card"><span>Proyectos activos</span><strong id="project-count">03</strong><small>Datos de demostración</small></article>
-        <article class="stat-card"><span>Unidades de negocio</span><strong>02</strong><small>Cicloramas · iARTE</small></article>
-        <article class="stat-card"><span>Áreas de gestión</span><strong>07</strong><small>Módulos proyectados</small></article>
+      <div class="welcome">
+        <div><span class="eyebrow light">CENTRO DE DIRECCIÓN</span><h2>Una mirada integral del negocio.</h2><p>Información centralizada para acompañar tus decisiones.</p></div>
+        <span class="welcome-symbol">V.</span>
       </div>
-      <div class="content-grid"><article class="panel"><div class="panel-head"><div><h3>Proyectos recientes</h3><p>Listado de ejemplo</p></div><button class="text-button" data-go="projects">Ver proyectos →</button></div><div id="recent-projects" class="project-list"></div></article><article class="panel note-panel"><span class="note-icon">✦</span><h3>Próximo paso</h3><p>Definir los procesos y responsables de cada módulo antes de conectar una base de datos real.</p><button class="primary-button" data-go="projects">Explorar proyectos</button></article></div>
+      <div class="toolbar"><div><h3>Resumen ejecutivo</h3><p>Indicadores ilustrativos del prototipo. No son datos contables reales.</p></div><label class="filter-label">UNIDAD <select id="dashboard-filter"><option value="all">Todas las unidades</option><option value="Cicloramas">Cicloramas</option><option value="iARTE">iARTE</option></select></label></div>
+      <div class="stats stats-four">
+        <article class="stat-card"><span>Proyectos en curso</span><strong id="kpi-projects">04</strong><small>En distintas etapas</small></article>
+        <article class="stat-card"><span>Unidades de negocio</span><strong>02</strong><small>Cicloramas · iARTE</small></article>
+        <article class="stat-card"><span>Tareas pendientes</span><strong id="kpi-tasks">08</strong><small>Seguimiento operativo</small></article>
+        <article class="stat-card"><span>Próximos hitos</span><strong>03</strong><small>En los próximos 7 días</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel"><div class="panel-head"><div><h3>Proyectos prioritarios</h3><p>Estado general por unidad</p></div><button class="text-button" data-go="projects">Ver todos →</button></div><div id="dashboard-projects" class="project-list"></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Agenda próxima</h3><p>Hitos y recordatorios</p></div><button class="text-button" data-go="agenda">Ver agenda →</button></div><div class="agenda-list"><div class="agenda-item"><span class="date-chip"><b>14</b><small>DIC</small></span><div><strong>Revisión de planificación</strong><small>Dirección · General</small></div></div><div class="agenda-item"><span class="date-chip"><b>16</b><small>DIC</small></span><div><strong>Seguimiento de producción</strong><small>Cicloramas · Producción</small></div></div><div class="agenda-item"><span class="date-chip"><b>18</b><small>DIC</small></span><div><strong>Reunión de coordinación</strong><small>iARTE · Equipo académico</small></div></div></div></article>
+      </div>
+      <div class="section-heading"><div><h3>Unidades de negocio</h3><p>Accesos rápidos a la estructura de la organización.</p></div><button class="text-button" data-go="companies">Administrar unidades →</button></div>
+      <div class="unit-grid">
+        <button class="unit-card" data-unit="Cicloramas"><span class="unit-icon">C</span><span><strong>Cicloramas Producciones</strong><small>Producción · Técnica · Eventos</small></span><span class="unit-arrow">↗</span></button>
+        <button class="unit-card" data-unit="iARTE"><span class="unit-icon unit-icon-alt">i</span><span><strong>iARTE</strong><small>Formación · Academia · Alumnos</small></span><span class="unit-arrow">↗</span></button>
+      </div>
+      <div class="prototype-note"><span>ⓘ</span> Esta pantalla utiliza datos de demostración. La conexión con PostgreSQL, los usuarios y los permisos se desarrollarán en etapas posteriores.</div>
+    </section>
+
+    <section id="companies-view" class="view hidden">
+      <div class="section-heading"><div><h3>Empresas y unidades de negocio</h3><p>Estructura organizativa centralizada.</p></div><button id="add-company" class="primary-button">＋ Nueva unidad</button></div>
+      <div id="companies-grid" class="unit-grid expanded"></div>
     </section>
     <section id="projects-view" class="view hidden">
-      <div class="section-heading"><div><h3>Proyectos</h3><p>Registro de producciones, eventos y trabajos.</p></div><button id="add-project" class="primary-button">＋ Nuevo proyecto</button></div>
-      <div class="panel"><div class="table-wrap"><table><thead><tr><th>Proyecto</th><th>Unidad</th><th>Estado</th></tr></thead><tbody id="projects-table"></tbody></table></div></div>
+      <div class="section-heading"><div><h3>Proyectos</h3><p>Producciones, eventos, cursos y trabajos.</p></div><button id="add-project" class="primary-button">＋ Nuevo proyecto</button></div>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th>Proyecto</th><th>Unidad</th><th>Responsable</th><th>Estado</th></tr></thead><tbody id="projects-table"></tbody></table></div></div>
     </section>
-    <section id="generic-view" class="view hidden"><div class="panel empty-state"><span>✦</span><h3 id="generic-title">Módulo en preparación</h3><p>Este módulo está contemplado en la arquitectura y se desarrollará en una próxima etapa.</p></div></section>
-    <footer>VERO BUSINESS SYSTEM <span>·</span> Prototipo inicial — no utilizar con datos reales.</footer>
+    <section id="agenda-view" class="view hidden">
+      <div class="section-heading"><div><h3>Agenda y tareas</h3><p>Seguimiento de hitos y actividades del equipo.</p></div><button id="add-task" class="primary-button">＋ Nueva tarea</button></div>
+      <div class="panel"><div id="full-agenda" class="agenda-list"></div></div>
+    </section>
+    <section id="generic-view" class="view hidden"><div class="panel empty-state"><span>✦</span><h3 id="generic-title">Módulo en preparación</h3><p>Este módulo está contemplado en la arquitectura. Su desarrollo incluirá datos, permisos y procesos específicos.</p><p class="muted">Todavía no almacena información real.</p></div></section>
+    <footer>VERO BUSINESS SYSTEM <span>·</span> Versión 0.2 — prototipo de dirección.</footer>
   </main>
   <script src="app.js"></script>
 </body>
