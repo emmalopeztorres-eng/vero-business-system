@@ -5,8 +5,8 @@ const projects=[
  {name:"Competencia de teatro musical",unit:"iARTE",owner:"Equipo académico",status:"Activo"}
 ];
 const companies=[
- {name:"Cicloramas Producciones",short:"C",unit:"Cicloramas",areas:"Producción · Técnica · Eventos",description:"Producción integral, dirección artística y técnica."},
- {name:"iARTE",short:"i",unit:"iARTE",areas:"Formación · Academia · Alumnos",description:"Formación artística y producción académica."}
+ {id:1,name:"Cicloramas Producciones",short:"C",unit:"Cicloramas",type:"Productora",status:"Activa",description:"Producción integral, dirección artística y técnica.",areas:["Dirección general","Producción","Dirección artística","Dirección técnica","Diseño de iluminación","Administración"],responsible:"Pendiente de completar",contact:"Pendiente de completar",location:"Pendiente de completar"},
+ {id:2,name:"iARTE",short:"i",unit:"iARTE",type:"Instituto / academia",status:"Activo",description:"Formación artística, academia y desarrollo de proyectos educativos.",areas:["Dirección","Coordinación académica","Teatro musical","Música","Producción de muestras","Administración"],responsible:"Pendiente de completar",contact:"Pendiente de completar",location:"Pendiente de completar"}
 ];
 const tasks=[
  {day:"14",month:"DIC",title:"Revisión de planificación",detail:"Dirección · General"},
@@ -14,9 +14,11 @@ const tasks=[
  {day:"18",month:"DIC",title:"Reunión de coordinación",detail:"iARTE · Equipo académico"}
 ];
 const labels={dashboard:"Panel de dirección",companies:"Empresas y unidades",projects:"Proyectos",agenda:"Agenda y tareas",people:"Personas y equipos",clients:"Clientes",suppliers:"Proveedores",finance:"Finanzas",documents:"Documentos",reports:"Informes"};
-function projectMarkup(list){return list.map(p=>`<div class="project-row"><div><strong>${p.name}</strong><small>${p.unit} · ${p.owner}</small></div><span class="status">${p.status}</span></div>`).join("")||'<p class="muted">No hay proyectos para esta unidad.</p>'}
-function agendaMarkup(){return tasks.map(t=>`<div class="agenda-item"><span class="date-chip"><b>${t.day}</b><small>${t.month}</small></span><div><strong>${t.title}</strong><small>${t.detail}</small></div></div>`).join("")}
-function companyMarkup(c){return `<button class="unit-card" data-unit="${c.unit}"><span class="unit-icon ${c.unit==="iARTE"?"unit-icon-alt":""}">${c.short}</span><span><strong>${c.name}</strong><small>${c.areas}</small></span><span class="unit-arrow">↗</span></button>`}
+let selectedCompanyId=1;
+let nextCompanyId=3;
+function safe(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function projectMarkup(list){return list.map(p=>`<div class="project-row"><div><strong>${safe(p.name)}</strong><small>${safe(p.unit)} · ${safe(p.owner)}</small></div><span class="status">${safe(p.status)}</span></div>`).join("")||'<p class="muted">No hay proyectos para esta unidad.</p>'}
+function agendaMarkup(){return tasks.map(t=>`<div class="agenda-item"><span class="date-chip"><b>${safe(t.day)}</b><small>${safe(t.month)}</small></span><div><strong>${safe(t.title)}</strong><small>${safe(t.detail)}</small></div></div>`).join("")}
 function renderDashboard(){
  const unit=document.getElementById("dashboard-filter").value;
  const filtered=unit==="all"?projects:projects.filter(p=>p.unit===unit);
@@ -25,10 +27,41 @@ function renderDashboard(){
  document.getElementById("kpi-tasks").textContent=String(unit==="all"?8:unit==="iARTE"?3:5).padStart(2,"0");
 }
 function renderProjects(){
- document.getElementById("projects-table").innerHTML=projects.map(p=>`<tr><td><strong>${p.name}</strong></td><td>${p.unit}</td><td>${p.owner}</td><td><span class="status">${p.status}</span></td></tr>`).join("");
+ document.getElementById("projects-table").innerHTML=projects.map(p=>`<tr><td><strong>${safe(p.name)}</strong></td><td>${safe(p.unit)}</td><td>${safe(p.owner)}</td><td><span class="status">${safe(p.status)}</span></td></tr>`).join("");
+}
+function renderCompanyDetail(){
+ const c=companies.find(item=>item.id===selectedCompanyId);
+ const panel=document.getElementById("company-detail");
+ if(!c){panel.innerHTML='<div class="empty-company"><h3>Seleccioná una unidad</h3></div>';return;}
+ const related=projects.filter(p=>p.unit===c.unit);
+ panel.innerHTML=`
+  <div class="company-detail-head"><div class="company-identity"><span class="unit-icon ${c.unit==="iARTE"?"unit-icon-alt":""}">${safe(c.short)}</span><div><span class="eyebrow">FICHA INSTITUCIONAL</span><h2>${safe(c.name)}</h2><p>${safe(c.type)} · <span class="status">${safe(c.status)}</span></p></div></div><button class="secondary-button" id="edit-company">Editar ficha</button></div>
+  <p class="company-description">${safe(c.description)}</p>
+  <div class="detail-grid">
+   <div class="detail-field"><small>RESPONSABLE PRINCIPAL</small><strong>${safe(c.responsible)}</strong></div>
+   <div class="detail-field"><small>CONTACTO INSTITUCIONAL</small><strong>${safe(c.contact)}</strong></div>
+   <div class="detail-field"><small>SEDE / DOMICILIO</small><strong>${safe(c.location)}</strong></div>
+   <div class="detail-field"><small>IDENTIFICADOR INTERNO</small><strong>UN-${String(c.id).padStart(3,"0")}</strong></div>
+  </div>
+  <div class="detail-section"><div class="panel-head"><div><h3>Áreas y departamentos</h3><p>Estructura funcional de la unidad.</p></div><button class="text-button" id="add-area">＋ Agregar área</button></div><div class="area-tags">${c.areas.map((area,i)=>`<span class="area-tag" key="${i}">${safe(area)}</span>`).join("")}</div></div>
+  <div class="detail-section"><div class="panel-head"><div><h3>Proyectos asociados</h3><p>Proyectos vinculados a esta unidad.</p></div><span class="count-chip">${related.length}</span></div>${related.length?projectMarkup(related):'<p class="muted">Todavía no hay proyectos asociados.</p>'}</div>
+ `;
+ document.getElementById("edit-company").addEventListener("click",()=>editCompany(c));
+ document.getElementById("add-area").addEventListener("click",()=>{const area=prompt("Nombre del área o departamento:");if(area&&area.trim()){c.areas.push(area.trim());renderCompanies();}});
 }
 function renderCompanies(){
- document.getElementById("companies-grid").innerHTML=companies.map(companyMarkup).join("");
+ document.getElementById("companies-grid").innerHTML=companies.map(c=>`<button class="company-select ${c.id===selectedCompanyId?"selected":""}" data-company-id="${c.id}"><span class="unit-icon ${c.unit==="iARTE"?"unit-icon-alt":""}">${safe(c.short)}</span><span><strong>${safe(c.name)}</strong><small>${safe(c.type)} · ${safe(c.status)}</small></span><span class="unit-arrow">›</span></button>`).join("");
+ document.querySelectorAll("[data-company-id]").forEach(button=>button.addEventListener("click",()=>{selectedCompanyId=Number(button.dataset.companyId);renderCompanies();}));
+ renderCompanyDetail();
+}
+function editCompany(c){
+ const name=prompt("Nombre de la unidad:",c.name);if(!name||!name.trim())return;
+ const description=prompt("Descripción institucional:",c.description);if(description===null)return;
+ const responsible=prompt("Responsable principal (o dejá 'Pendiente de completar'):",c.responsible);if(responsible===null)return;
+ const contact=prompt("Contacto institucional:",c.contact);if(contact===null)return;
+ const location=prompt("Sede o domicilio:",c.location);if(location===null)return;
+ c.name=name.trim();c.short=c.name.charAt(0).toUpperCase();c.description=description.trim();c.responsible=responsible.trim()||"Pendiente de completar";c.contact=contact.trim()||"Pendiente de completar";c.location=location.trim()||"Pendiente de completar";
+ renderCompanies();
 }
 function showView(view){
  document.querySelectorAll(".view").forEach(el=>el.classList.add("hidden"));
@@ -42,25 +75,20 @@ document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("
 document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.go)));
 document.getElementById("dashboard-filter").addEventListener("change",renderDashboard);
 document.getElementById("add-project").addEventListener("click",()=>{
- const name=prompt("Nombre del proyecto:");
- if(!name||!name.trim())return;
+ const name=prompt("Nombre del proyecto:");if(!name||!name.trim())return;
  const unit=prompt("Unidad: escribí Cicloramas o iARTE","Cicloramas");
  if(!["Cicloramas","iARTE"].includes(unit))return alert("Elegí Cicloramas o iARTE para asignar el proyecto.");
- projects.push({name:name.trim(),unit,owner:"A definir",status:"Nuevo"});
- renderProjects();renderDashboard();
+ projects.push({name:name.trim(),unit,owner:"A definir",status:"Nuevo"});renderProjects();renderDashboard();renderCompanyDetail();
 });
 document.getElementById("add-company").addEventListener("click",()=>{
- const name=prompt("Nombre de la nueva unidad:");
- if(!name||!name.trim())return;
- const unit=name.trim();
- companies.push({name:unit,short:unit.charAt(0).toUpperCase(),unit,areas:"Áreas a definir",description:"Nueva unidad de negocio."});
- renderCompanies();
+ const name=prompt("Nombre de la nueva unidad:");if(!name||!name.trim())return;
+ const description=prompt("Descripción breve de la unidad:","Nueva unidad de negocio.");if(description===null)return;
+ const c={id:nextCompanyId++,name:name.trim(),short:name.trim().charAt(0).toUpperCase(),unit:name.trim(),type:"Unidad de negocio",status:"En configuración",description:description.trim(),areas:[],responsible:"Pendiente de completar",contact:"Pendiente de completar",location:"Pendiente de completar"};
+ companies.push(c);selectedCompanyId=c.id;renderCompanies();
 });
 document.getElementById("add-task").addEventListener("click",()=>{
- const title=prompt("Nombre de la tarea:");
- if(!title||!title.trim())return;
- tasks.push({day:"--",month:"NUEVA",title:title.trim(),detail:"Fecha y responsable a definir"});
- document.getElementById("full-agenda").innerHTML=agendaMarkup();
+ const title=prompt("Nombre de la tarea:");if(!title||!title.trim())return;
+ tasks.push({day:"--",month:"NUEVA",title:title.trim(),detail:"Fecha y responsable a definir"});document.getElementById("full-agenda").innerHTML=agendaMarkup();
 });
 document.addEventListener("click",event=>{
  const card=event.target.closest("[data-unit]");
