@@ -45,3 +45,26 @@ En el prototipo inicial, Cicloramas Producciones e iARTE son registros de demost
 - `empresas`: id, nombre, tipo, estado, descripción, responsable_id, contacto, domicilio, created_at, updated_at.
 - `areas`: id, empresa_id, nombre, responsable_id, estado.
 - Relación `proyectos.empresa_id` para asociar cada proyecto con su unidad.
+
+ 
+## Personas, equipos y participación en proyectos
+
+La entidad `personas` representa a colaboradores, técnicos, docentes, alumnos y otros integrantes. La pertenencia a una empresa/unidad y a un área se registra mediante relaciones, no duplicando personas.
+
+| Entidad | Campos principales | Uso |
+|---|---|---|
+| `personas` | id, nombre, apellido, tipo, email_laboral, teléfono_laboral, estado | Directorio central |
+| `roles` | id, nombre, descripción, nivel | Catálogo de funciones |
+| `areas` | id, empresa_id, nombre, responsable_id, estado | Departamentos por unidad |
+| `persona_empresa` | persona_id, empresa_id, area_id, rol_id, fecha_desde, fecha_hasta | Vinculación con una unidad |
+| `equipos` | id, empresa_id, proyecto_id, nombre, descripción | Equipos de trabajo |
+| `equipo_persona` | equipo_id, persona_id, rol_en_equipo | Integrantes y funciones |
+| `proyecto_persona` | proyecto_id, persona_id, función, fecha_desde, fecha_hasta | Participación en producciones/proyectos |
+
+### Reglas
+- Una persona puede colaborar con más de una unidad y participar en varios proyectos.
+- La relación con empresas debe permitir historial de altas y bajas.
+- Los roles del sistema (permisos de acceso) son distintos de los roles laborales/artísticos.
+- Los alumnos deben modelarse además con una ficha académica específica en el futuro módulo de iARTE.
+- Los datos de contacto deben ser laborales y con acceso restringido.
+- La interfaz actual usa registros ficticios y memoria del navegador; no es una base de datos persistente.
