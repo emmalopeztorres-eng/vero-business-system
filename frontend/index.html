@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VERO Business System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">V</span><div><strong>VERO</strong><small>BUSINESS SYSTEM</small></div></div>
+    <p class="nav-label">GESTIÓN</p>
+    <nav>
+      <button class="nav-item active" data-view="dashboard">▦ <span>Panel principal</span></button>
+      <button class="nav-item" data-view="projects">▤ <span>Proyectos</span></button>
+      <button class="nav-item" data-view="people">♙ <span>Personas y equipos</span></button>
+      <button class="nav-item" data-view="clients">◇ <span>Clientes</span></button>
+      <button class="nav-item" data-view="suppliers">▧ <span>Proveedores</span></button>
+      <button class="nav-item" data-view="finance">＄ <span>Administración</span></button>
+      <button class="nav-item" data-view="documents">▣ <span>Documentos</span></button>
+    </nav>
+    <div class="sidebar-foot">VERSIÓN 0.1 · PROTOTIPO</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">PLATAFORMA DE GESTIÓN</span><h1 id="page-title">Panel principal</h1></div><div class="profile"><span class="avatar">VG</span><span>Dirección general</span></div></header>
+    <section id="dashboard-view" class="view">
+      <div class="welcome"><div><span class="eyebrow light">CENTRO DE OPERACIONES</span><h2>Todo tu trabajo, en un solo lugar.</h2><p>Una primera vista de la plataforma de gestión.</p></div><span class="welcome-symbol">V.</span></div>
+      <div class="section-heading"><div><h3>Resumen general</h3><p>Indicadores de ejemplo para el prototipo.</p></div></div>
+      <div class="stats">
+        <article class="stat-card"><span>Proyectos activos</span><strong id="project-count">03</strong><small>Datos de demostración</small></article>
+        <article class="stat-card"><span>Unidades de negocio</span><strong>02</strong><small>Cicloramas · iARTE</small></article>
+        <article class="stat-card"><span>Áreas de gestión</span><strong>07</strong><small>Módulos proyectados</small></article>
+      </div>
+      <div class="content-grid"><article class="panel"><div class="panel-head"><div><h3>Proyectos recientes</h3><p>Listado de ejemplo</p></div><button class="text-button" data-go="projects">Ver proyectos →</button></div><div id="recent-projects" class="project-list"></div></article><article class="panel note-panel"><span class="note-icon">✦</span><h3>Próximo paso</h3><p>Definir los procesos y responsables de cada módulo antes de conectar una base de datos real.</p><button class="primary-button" data-go="projects">Explorar proyectos</button></article></div>
+    </section>
+    <section id="projects-view" class="view hidden">
+      <div class="section-heading"><div><h3>Proyectos</h3><p>Registro de producciones, eventos y trabajos.</p></div><button id="add-project" class="primary-button">＋ Nuevo proyecto</button></div>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th>Proyecto</th><th>Unidad</th><th>Estado</th></tr></thead><tbody id="projects-table"></tbody></table></div></div>
+    </section>
+    <section id="generic-view" class="view hidden"><div class="panel empty-state"><span>✦</span><h3 id="generic-title">Módulo en preparación</h3><p>Este módulo está contemplado en la arquitectura y se desarrollará en una próxima etapa.</p></div></section>
+    <footer>VERO BUSINESS SYSTEM <span>·</span> Prototipo inicial — no utilizar con datos reales.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
