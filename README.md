@@ -1,45 +1,52 @@
 # VERO Business System
 
-Sistema web integral para centralizar la gestión de las empresas, proyectos y equipos de trabajo.
+Sistema web integral para centralizar la gestión de empresas, proyectos y equipos de trabajo.
 
 ## Objetivo
-Construir una plataforma modular para administrar operaciones de Cicloramas Producciones, iARTE y proyectos independientes, con posibilidad de incorporar nuevas unidades de negocio.
+Plataforma modular para administrar Cicloramas Producciones, iARTE y proyectos independientes, con posibilidad de incorporar nuevas unidades de negocio.
 
-## Primera versión (MVP)
-- Panel principal con indicadores.
-- Registro y seguimiento de proyectos.
-- Base inicial de clientes, personal y proveedores.
-- Estructura preparada para presupuestos, documentación y finanzas.
-- API backend con Python y FastAPI.
-- Interfaz web inicial en HTML, CSS y JavaScript.
+## Primera versión
+- Panel de dirección y unidades.
+- Proyectos, agenda y tareas.
+- Directorio de personas y equipos.
+- API con Python + FastAPI.
+- Persistencia preparada con SQLAlchemy.
+- SQLite para pruebas locales y PostgreSQL como base de datos cloud prevista.
+
+> El frontend todavía funciona con datos de demostración en memoria. La API ya dispone de endpoints iniciales conectados a la base de datos, pero aún falta conectar la interfaz con la API. No cargar información sensible o real hasta implementar autenticación, permisos y auditoría.
 
 ## Tecnologías
-- **Frontend:** HTML5, CSS3 y JavaScript.
-- **Backend:** Python + FastAPI.
-- **Base de datos prevista:** PostgreSQL.
-- **Control de versiones:** Git y GitHub.
-
-> La primera interfaz es un prototipo visual/funcional. Todavía no almacena información en una base de datos central ni tiene autenticación. No cargar datos sensibles o reales hasta implementar seguridad y persistencia.
+- Frontend: HTML, CSS y JavaScript.
+- Backend: Python + FastAPI.
+- ORM: SQLAlchemy.
+- Base de datos: SQLite local / PostgreSQL.
+- Repositorio: GitHub.
 
 ## Estructura
-```
+```text
 vero-business-system/
 ├── backend/
 │   ├── app/
-│   │   └── main.py
+│   │   ├── database.py
+│   │   ├── main.py
+│   │   ├── models.py
+│   │   └── schemas.py
 │   └── requirements.txt
 ├── docs/
 │   ├── ARCHITECTURE.md
-│   └── DATA_MODEL.md
+│   ├── DATA_MODEL.md
+│   └── DATABASE_SETUP.md
 ├── frontend/
 │   ├── index.html
 │   ├── styles.css
 │   └── app.js
-└── .gitignore
+└── index.html
 ```
 
-## Ejecutar el backend
-Desde la carpeta `backend`:
+## Ejecutar localmente
+Abrí frontend/index.html para ver el prototipo visual.
+
+Para iniciar la API, desde backend:
 
 ```bash
 python -m venv .venv
@@ -49,16 +56,14 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-API disponible en `http://127.0.0.1:8000`; documentación interactiva en `http://127.0.0.1:8000/docs`.
+API: http://127.0.0.1:8000
+Documentación interactiva: http://127.0.0.1:8000/docs
 
-## Ver el prototipo
-Abrir `frontend/index.html` en un navegador. Para el primer prototipo no hace falta instalar nada.
+## Próximas etapas
+1. Conectar el frontend con la API.
+2. Configurar PostgreSQL en un entorno cloud.
+3. Incorporar autenticación, permisos y auditoría.
+4. Agregar migraciones de base de datos.
+5. Implementar clientes, proveedores, presupuestos y finanzas por etapas.
 
-## Próximos pasos
-1. Validar módulos, roles y procesos reales.
-2. Conectar PostgreSQL y definir migraciones.
-3. Implementar inicio de sesión, permisos y auditoría.
-4. Conectar la interfaz con la API.
-5. Incorporar módulos por etapas.
-
-Ver [Arquitectura](docs/ARCHITECTURE.md) y [Modelo de datos inicial](docs/DATA_MODEL.md).
+Ver la guía de base de datos en docs/DATABASE_SETUP.md, la arquitectura en docs/ARCHITECTURE.md y el modelo de datos en docs/DATA_MODEL.md.
